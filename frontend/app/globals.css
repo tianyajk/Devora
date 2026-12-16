@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+body {
+  background: #f7f9fc;
+  color: #172239;
+  font-family: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+button:not(:disabled) { cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid #7da5ef; outline-offset: 3px; }
+.panel {
+  @apply rounded-2xl border border-slate-200 bg-white;
+  box-shadow: 0 2px 4px #0e2c5504;
+}
+.section-title { @apply mt-8 mb-4 text-lg font-semibold; }
+.summary {
+  @apply relative flex min-h-32 items-center overflow-hidden rounded-2xl border px-4 sm:px-7;
+}
+.healthy {
+  color: #078969;
+  border-color: #c5ecdf;
+  background: linear-gradient(110deg, #f1fcf7, #e2f9f1 60%, #dcf4f6);
+}
+.healthy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/network.svg") right 5% center / auto 100% no-repeat;
+}
+@media (max-width: 900px) {
+  .healthy::after { display: none; }
+}
+.pending { @apply border-blue-100 bg-blue-50 text-blue-600; }
+.warning { @apply border-amber-200 bg-amber-50 text-amber-700; }
+th, td { @apply px-3 py-3 sm:px-6; }
+th { @apply bg-slate-50/80 text-xs font-medium text-slate-500; }
+td { @apply border-t border-slate-100 text-slate-700; }
+@media (max-width: 630px) {
+  tr > :last-child { display: none; }
+  th, td { padding-inline: 0.4rem; font-size: 12px; }
+}
