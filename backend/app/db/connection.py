@@ -7,7 +7,11 @@ engine = create_engine(
     settings.database_url,
     pool_pre_ping=True,
     pool_timeout=2,
-    connect_args={"connect_timeout": 2, "options": "-c statement_timeout=2000"},
+    connect_args={
+        "connect_timeout": 2,
+        # 用户名与业务 schema 同名时，仍让 Alembic 按 devflow.表名识别业务表。
+        "options": "-c statement_timeout=2000 -c search_path=public",
+    },
 )
 
 

@@ -1,11 +1,20 @@
-import httpx
+from pydantic import ValidationError
 
+from app.clients.github import GitHubClient
 from app.schemas.github import RepositorySummary
 
 
-async def fetch_repository(owner: str, repo: str) -> RepositorySummary:
-    url = f"https://api.github.com/repos/{owner}/{repo}"
-    async with httpx.AsyncClient(timeout=10.0, follow_redirects=True) as client:
-        response = await client.get(url)
-    response.raise_for_status()
-    return RepositorySummary.model_validate_json(response.content)
+class InvalidGitHubData(ValueError):
+    """上游返回的数据不符合仓库信息格式。"""
+
+
+async def fetch_repository(client: GitHubClient, owner: str, repo: str) -> RepositorySummary:
+    content = await client.get_repo(owner, repo)
+    return parse_repository(content)
+
+
+def parse_repository(content: bytes) -> RepositorySummary:
+    try:
+        return RepositorySummary.model_validate_json(content)
+    except ValidationError as exc:
+        raise InvalidGitHubData("仓库数据格式异常") from exc

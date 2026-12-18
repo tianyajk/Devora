@@ -4,6 +4,7 @@ import { ArrowRight, ChevronRight, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { Sidebar, type View, views } from "@/components/sidebar";
 import { ServiceCard, Summary } from "@/components/status";
+import { Repositories } from "@/components/repositories";
 import { HistoryTable } from "@/components/history";
 import { useHealth } from "@/lib/use-health";
 
@@ -25,13 +26,13 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-6 sm:px-8 lg:px-12 lg:py-9">
           <header className="mb-6 flex items-center justify-between">
             <h1 className="text-2xl font-bold tracking-tight lg:text-[28px]">{views[view]}</h1>
-            <button className="flex items-center gap-2 rounded-lg bg-[#3458df] px-4 py-2.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-blue-700 disabled:opacity-70"
+            {view !== "repos" && <button className="flex items-center gap-2 rounded-lg bg-[#3458df] px-4 py-2.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-blue-700 disabled:opacity-70"
               disabled={busy} onClick={refresh}>
               <RefreshCw size={16} className={busy ? "animate-spin" : ""} />
               {busy ? "检查中" : "立即检查"}
-            </button>
+            </button>}
           </header>
-          {overview ? (
+          {view === "repos" ? <Repositories /> : overview ? (
             <>
               <Summary check={latest} error={error} />
               <h2 className="section-title">服务状态</h2>
@@ -51,7 +52,7 @@ export default function Home() {
               {error ? "检查请求失败，请稍后重试。" : "本页最多保留最近 20 次检查，刷新页面后清空。"}
             </p>
           )}
-          <HistoryTable checks={overview ? checks.slice(0, 3) : checks} />
+          {view !== "repos" && <HistoryTable checks={overview ? checks.slice(0, 3) : checks} />}
         </div>
       </main>
     </div>

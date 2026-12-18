@@ -10,6 +10,7 @@ class Settings(BaseSettings):
         env_file=Path(__file__).resolve().parents[2] / ".env", extra="ignore"
     )
 
+    github_token: SecretStr | None = None
     postgres_host: str
     postgres_port: int
     postgres_db: str

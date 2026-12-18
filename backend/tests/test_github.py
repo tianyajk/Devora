@@ -11,15 +11,24 @@ GITHUB_URL = "https://api.github.com/repos/spring-projects/spring-boot"
 
 class GitHubTests(unittest.IsolatedAsyncioTestCase):
     async def query(self, upstream, path=PATH, *, expect_request=True):
-        # 请求真实 FastAPI 路由，只替换后端发往 GitHub 的 GET。
+        # 只模拟 GitHub 的网络响应，保留 FastAPI 生命周期、依赖注入和 URL 拼接。
+        attempts = 3 if isinstance(upstream, (httpx.TimeoutException, httpx.NetworkError)) else 1
         transport = httpx.ASGITransport(app=app)
-        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
-            with patch("httpx.AsyncClient.get", side_effect=[upstream]) as get:
-                response = await client.request("GET", path)
+        async with (
+            app.router.lifespan_context(app),
+            httpx.AsyncClient(transport=transport, base_url="http://test") as client,
+        ):
+            with patch.object(
+                httpx.AsyncHTTPTransport, "handle_async_request", side_effect=[upstream] * attempts
+            ) as send:
+                response = await client.get(path)
         if expect_request:
-            get.assert_awaited_once_with(GITHUB_URL)
+            self.assertEqual(send.await_count, attempts)
+            request = send.await_args.args[0]
+            self.assertEqual(request.method, "GET")
+            self.assertEqual(str(request.url), GITHUB_URL)
         else:
-            get.assert_not_awaited()
+            send.assert_not_awaited()
         return response
 
     def github_response(self, status, payload):
