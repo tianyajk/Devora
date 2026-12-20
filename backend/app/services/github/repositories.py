@@ -1,6 +1,6 @@
 from pydantic import ValidationError
 
-from app.clients.github import GitHubClient
+from app.services.github.client import GitHubClient
 from app.schemas.github import RepositorySummary
 
 

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { AlertCircle, CheckCircle2, Clock, ExternalLink, FolderGit2, GitBranch, Info, Plus, RefreshCw } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, AlertCircle, CheckCircle2, Clock, ExternalLink, FolderGit2, GitBranch, Info, Plus, RefreshCw } from "lucide-react";
 import { connectRepo, listRepos, syncRepo, type Repo } from "@/lib/repos";
 
 type Busy = "init" | "refresh" | "add" | number | null;
@@ -155,15 +156,20 @@ export function Repositories() {
                     <a href={`https://github.com/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.name)}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-slate-900 transition hover:text-[#3458df] break-all">
                       {repo.owner}/{repo.name}<ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                     </a>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-600"><GitBranch className="h-3 w-3" />{repo.default_branch}</span>
-                    <span className="rounded-full bg-[#3458df]/10 px-2.5 py-0.5 text-xs font-medium text-[#3458df]">{repo.language ?? "未标注"}</span>
+                    <span title={repo.default_branch} className="inline-flex max-w-full items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-600"><GitBranch className="h-3 w-3 shrink-0" /><span className="min-w-0 truncate">{repo.default_branch}</span></span>
+                    <span title={repo.language ?? "未标注"} className="max-w-full truncate rounded-full bg-[#3458df]/10 px-2.5 py-0.5 text-xs font-medium text-[#3458df]">{repo.language ?? "未标注"}</span>
                   </div>
-                  <p className="line-clamp-2 text-sm text-slate-600">{repo.description || "暂无仓库描述"}</p>
+                  <p className="line-clamp-2 text-sm text-slate-600 [overflow-wrap:anywhere]">{repo.description || "暂无仓库描述"}</p>
                   <p className="inline-flex items-center gap-1.5 text-xs text-slate-400"><Clock className="h-3.5 w-3.5" />最近同步：{formatTime(repo.updated_at)}</p>
                 </div>
-                <button type="button" onClick={() => handleSync(repo.id)} disabled={isBusy} className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:border-[#3458df]/40 hover:text-[#3458df] disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto">
-                  <RefreshCw className={`h-3.5 w-3.5 ${busy === repo.id ? "animate-spin" : ""}`} />同步
-                </button>
+                <div className="flex w-full shrink-0 flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap">
+                  <button type="button" onClick={() => handleSync(repo.id)} disabled={isBusy} className="inline-flex min-w-fit flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:border-[#3458df]/40 hover:text-[#3458df] disabled:cursor-not-allowed disabled:opacity-55 sm:flex-none">
+                    <RefreshCw className={`h-3.5 w-3.5 shrink-0 ${busy === repo.id ? "animate-spin" : ""}`} />同步
+                  </button>
+                  <Link href={`/repos/${repo.id}`} className="inline-flex min-w-fit flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#3458df] px-3.5 py-2 text-sm font-medium text-white transition hover:bg-blue-700 sm:flex-none">
+                    进入工作台<ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                  </Link>
+                </div>
               </li>
             ))}
           </ul>

@@ -4,7 +4,7 @@ from fastapi import APIRouter, HTTPException, Path
 
 from app.api.github_common import GitHubDependency, github_errors
 from app.schemas.github import RepositorySummary
-from app.services.github import fetch_repository
+from app.services.github.repositories import fetch_repository
 
 router = APIRouter(prefix="/api/github", tags=["GitHub"])
 

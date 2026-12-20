@@ -8,7 +8,7 @@ from uuid import uuid4
 import httpx
 from sqlalchemy import delete, func, select
 
-from app.clients.github import GitHubClient
+from app.services.github.client import GitHubClient
 from app.db.session import SessionLocal
 from app.main import app
 from app.models.repository import Repository

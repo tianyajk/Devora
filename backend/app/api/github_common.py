@@ -6,8 +6,8 @@ from typing import Annotated
 import httpx
 from fastapi import Depends, HTTPException, Request
 
-from app.clients.github import GitHubClient
-from app.services.github import InvalidGitHubData
+from app.services.github.client import GitHubClient
+from app.services.github.repositories import InvalidGitHubData
 
 
 def get_github_client(request: Request) -> GitHubClient:

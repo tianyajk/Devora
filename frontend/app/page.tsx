@@ -1,7 +1,8 @@
 "use client";
 
 import { ArrowRight, ChevronRight, RefreshCw } from "lucide-react";
-import { useState } from "react";
+import { Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Sidebar, type View, views } from "@/components/sidebar";
 import { ServiceCard, Summary } from "@/components/status";
 import { Repositories } from "@/components/repositories";
@@ -9,7 +10,32 @@ import { HistoryTable } from "@/components/history";
 import { useHealth } from "@/lib/use-health";
 
 export default function Home() {
-  const [view, setView] = useState<View>("overview");
+  return (
+    <Suspense
+      fallback={
+        <main
+          role="status"
+          aria-live="polite"
+          aria-busy="true"
+          className="flex min-h-screen items-center justify-center px-6 text-sm text-slate-600"
+        >
+          正在加载页面…
+        </main>
+      }
+    >
+      <HomeContent />
+    </Suspense>
+  );
+}
+
+function HomeContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const param = searchParams.get("view");
+  const view: View = param === "repos" || param === "history" ? param : "overview";
+  const setView = (next: View) => {
+    router.push(next === "overview" ? "/" : "/?view=" + next);
+  };
   const { checks, busy, error, refresh } = useHealth();
   const overview = view === "overview";
   const latest = error ? undefined : checks[0];

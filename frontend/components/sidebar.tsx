@@ -8,8 +8,7 @@ export function Sidebar({ view, select }: { view: View; select: (view: View) => 
     <aside className="flex shrink-0 flex-col border-b border-slate-200 bg-white px-4 py-4 md:sticky md:top-0 md:h-screen md:w-56 md:border-r md:border-b-0 md:py-7 lg:w-60">
       <div className="flex items-center gap-2.5 px-2">
         <span className="h-9 w-9 bg-[url('/icon.svg')] bg-contain" aria-hidden />
-        <span className="text-[23px] font-bold tracking-tight">DevFlow</span>
-        <span className="rounded-md bg-blue-50 px-1.5 py-0.5 text-xs font-bold text-blue-700">AI</span>
+        <span className="text-[23px] font-bold tracking-tight">Devora</span>
       </div>
       <div className="mt-11 mb-3 hidden px-3 text-xs font-medium text-slate-500 md:block">工作台</div>
       <nav className="mt-4 grid grid-cols-2 gap-1.5 text-sm sm:flex md:mt-0 md:flex-col" aria-label="工作台">

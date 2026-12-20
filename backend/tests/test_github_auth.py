@@ -5,7 +5,7 @@ from unittest.mock import patch
 import httpx
 from pydantic import SecretStr
 
-from app.clients.github import GitHubClient
+from app.services.github.client import GitHubClient
 from app.main import app
 
 

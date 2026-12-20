@@ -4,7 +4,7 @@ from unittest.mock import patch
 from fastapi import Response
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.api.health import health
+from app.api.routes.health import health
 
 
 class HealthTests(unittest.TestCase):

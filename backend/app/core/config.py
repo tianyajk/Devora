@@ -7,10 +7,14 @@ from sqlalchemy import URL
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=Path(__file__).resolve().parents[2] / ".env", extra="ignore"
+        env_file=Path(__file__).resolve().parents[3] / ".env", extra="ignore"
     )
 
     github_token: SecretStr | None = None
+    llm_base_url: str = ""
+    llm_model: str = ""
+    llm_api_key: SecretStr | None = None
+
     postgres_host: str
     postgres_port: int
     postgres_db: str

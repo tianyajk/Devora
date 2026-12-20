@@ -5,7 +5,12 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.api.github_common import GitHubDependency, github_errors
 from app.schemas.repos import ConnectRequest, ConnectResponse, RepositoryRead
-from app.services.repos import connect_repository, list_repositories, sync_repository
+from app.services.repos import (
+    connect_repository,
+    get_repository,
+    list_repositories,
+    sync_repository,
+)
 
 router = APIRouter(prefix="/api/repos", tags=["仓库"])
 
@@ -36,6 +41,19 @@ def list_repos() -> list[RepositoryRead]:
         return list_repositories()
     except SQLAlchemyError as exc:
         raise HTTPException(503, "读取仓库列表失败，请稍后重试") from exc
+
+
+@router.get("/{repo_id}", summary="获取本地已接入仓库详情")
+def get_repo(
+    repo_id: Annotated[int, Path(gt=0, le=2**63 - 1)],
+) -> RepositoryRead:
+    try:
+        repo = get_repository(repo_id)
+    except SQLAlchemyError as exc:
+        raise HTTPException(503, "读取仓库详情失败，请稍后重试") from exc
+    if repo is None:
+        raise HTTPException(404, "仓库不存在或已移除")
+    return repo
 
 
 @router.post("/{repo_id}/sync", summary="从 GitHub 同步仓库信息")

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DevFlow · 系统状态",
+  title: "Devora · 协作工作台",
   description: "查看本地开发环境的 API 与数据库连接状态",
 };
 

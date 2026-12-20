@@ -2,12 +2,12 @@ from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from starlette.concurrency import run_in_threadpool
 
-from app.clients.github import GitHubClient
+from app.services.github.client import GitHubClient
 from app.db.session import SessionLocal
 from app.models.repository import Repository
 from app.schemas.github import RepositorySummary
 from app.schemas.repos import ConnectResponse, RepositoryRead
-from app.services.github import InvalidGitHubData, fetch_repository, parse_repository
+from app.services.github.repositories import InvalidGitHubData, fetch_repository, parse_repository
 
 
 async def connect_repository(client: GitHubClient, url: str) -> ConnectResponse:
@@ -62,6 +62,14 @@ def list_repositories() -> list[RepositoryRead]:
     with SessionLocal() as db:
         rows = db.scalars(query).all()
         return [RepositoryRead.model_validate(row) for row in rows]
+
+
+def get_repository(repo_id: int) -> RepositoryRead | None:
+    with SessionLocal() as db:
+        repo = db.get(Repository, repo_id)
+        if repo is None:
+            return None
+        return RepositoryRead.model_validate(repo)
 
 
 async def sync_repository(client: GitHubClient, repo_id: int) -> RepositoryRead | None:
